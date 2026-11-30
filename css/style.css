@@ -1,0 +1,145 @@
+/* ========================================================
+   خزانة الرجل — Khizanat Al-Rajul
+   Design System Stylesheet & High-Contrast Ergonomic Theme
+   ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --surface: #121417;
+  --surface-container-low: #16191D;
+  --surface-container: #1B1F24;
+  --surface-container-high: #232830;
+  --on-surface: #E2E2E6;
+  --on-surface-variant: #AAABAF;
+  --outline: #2A2F36;
+  --outline-variant: #363C45;
+  --primary: #C8A45D;
+  --primary-container: #402D00;
+  --on-primary: #261900;
+  --secondary: #2E8B57;
+  --profit-text: #63BD84;
+  --error: #D9534F;
+  --error-container: #690005;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121417;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2F36;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8A45D;
+}
+
+/* Base Body Setup */
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-headline {
+  font-family: 'Cairo', sans-serif;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Tabular Numbers for Perfect Vertical Alignment */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dialog & Drawer Animations */
+dialog[open] {
+  animation: modalEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+dialog::backdrop {
+  background: rgba(10, 12, 14, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+/* Live Cloud Sync Pulse */
+.cloud-pulse {
+  position: relative;
+}
+
+.cloud-pulse::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #2E8B57;
+  box-shadow: 0 0 8px #2E8B57;
+  animation: pulseSync 2s infinite ease-in-out;
+}
+
+@keyframes pulseSync {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.4); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Interactive Card Elevation */
+.luxury-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.luxury-card:hover {
+  border-color: #3d434d;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.4);
+}
+
+/* Print Receipt Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt-modal,
+  #printable-receipt-modal * {
+    visibility: visible;
+  }
+  #printable-receipt-modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

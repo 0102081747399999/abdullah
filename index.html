@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خزانة الرجل — الرئيسية ومخازن المحل</title>
+  
+  <!-- Tailwind CSS with Forms and Container Queries -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#121417',
+            'surface-container-low': '#16191D',
+            'surface-container': '#1B1F24',
+            'surface-container-high': '#232830',
+            'on-surface': '#E2E2E6',
+            'on-surface-variant': '#AAABAF',
+            'outline': '#2A2F36',
+            'outline-variant': '#363C45',
+            'primary': '#C8A45D',
+            'on-primary': '#261900',
+            'primary-container': '#402D00',
+            'on-primary-container': '#FFDEA3',
+            'secondary': '#2E8B57',
+            'on-secondary': '#001309',
+            'secondary-container': '#00391D',
+            'on-secondary-container': '#9AF6B8',
+            'profit-text': '#63BD84',
+            'error': '#D9534F',
+            'on-error': '#390002',
+            'error-container': '#690005',
+            'on-error-container': '#FFDAD6',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '32px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Cairo"', 'sans-serif'],
+            'headline': ['"Cairo"', 'sans-serif'],
+            'title': ['"Cairo"', 'sans-serif'],
+            'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'mono': ['"IBM Plex Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          }
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  
+  <!-- Custom Project Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .material-symbols-outlined { 
+      display: inline-block; 
+      width: 1em; 
+      height: 1em; 
+      line-height: 1 !important; 
+      overflow: hidden; 
+      vertical-align: middle; 
+      direction: ltr; 
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (RTL) -->
+  <header class="sticky top-0 z-30 bg-surface-container border-b border-outline px-gutter-lg py-gutter-md backdrop-blur-md bg-opacity-95">
+    <div class="max-w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-gutter-sm group">
+        <div class="w-10 h-10 rounded-md bg-primary-container border border-outline flex items-center justify-center transition-transform group-hover:scale-105">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">watch</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-surface font-bold">خزانة الرجل</span>
+          <span class="font-label text-label-md text-on-surface-variant">إدارة الإكسسوارات والمخازن</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-md min-w-64">
+        <label for="global-search" class="sr-only">بحث عن موديل أو كود</label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute right-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search" type="search" placeholder="ابحث برمز الموديل، اسم القطعة، أو الفئة..." class="w-full bg-surface-container-low border border-outline rounded-md pr-10 pl-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Cloud Sync & Tab Switchers -->
+      <div class="flex items-center gap-gutter-md">
+        <!-- Firebase Status Pill -->
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline font-label text-label-md text-on-surface-variant">
+          <span class="w-2 h-2 rounded-full bg-secondary inline-block animate-pulse"></span>
+          <span>Firebase متصل ومزامن</span>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav aria-label="التنقل الرئيسي" class="flex items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-md border border-outline">
+          <a href="index.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span>الرئيسية والمخازن</span>
+          </a>
+          <a href="sales.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span>صفحة المبيعات والأرباح</span>
+          </a>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main View Layout: 28% Right Sidebar Warehouse + 72% Center/Left Storefront -->
+  <div class="flex-1 grid grid-cols-1 lg:grid-cols-[28%_1fr] items-start">
+
+    <!-- Right Sidebar (Fixed 28% Width) — Store Warehouse & Stock Panel (مخازن المحل) -->
+    <aside aria-label="مخازن المحل" class="bg-surface-container-low border-l border-outline p-gutter-lg flex flex-col gap-gutter-lg min-h-screen">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">warehouse</span>
+          <h2 class="font-headline text-headline-md text-on-surface font-bold">مخازن المحل</h2>
+        </div>
+        <span role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums font-semibold">
+          <span id="sidebar-total-items">جاري التحميل...</span>
+        </span>
+      </div>
+
+      <!-- Prominent Add Incoming Stock Button -->
+      <button id="open-incoming-drawer-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:brightness-105 active:scale-95 transition-all shadow-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_box</span>
+        <span>+ إضافة بضاعة واردة</span>
+      </button>
+
+      <!-- Grouped Inventory List by Category -->
+      <div id="warehouse-inventory-list" class="flex flex-col gap-gutter-lg">
+        <div class="p-8 text-center text-on-surface-variant">جاري مزامنة بيانات المخزن مع Firebase...</div>
+      </div>
+    </aside>
+
+    <!-- Left/Center Main Area (72% Width) — Storefront & Profit Calculator -->
+    <main class="p-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Hero Banner (بنر الشاشة الرئيسية) -->
+      <section aria-label="بنر الشاشة الرئيسية" class="relative rounded-lg overflow-hidden border border-outline bg-surface-container min-h-64 flex items-center shadow-lg">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1600&auto=format&fit=crop" alt="تشكيلة الإكسسوارات الرجالية الفاخرة" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-l from-surface via-surface/85 to-surface/40"></div>
+        <div class="relative z-10 p-gutter-xl max-w-xl flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md font-semibold">تشكيلة الموسم الجديد 2026</span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface font-extrabold text-balance">
+            أناقة الرجل العصري في كل تفصيلة
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            تصفح أحدث موديلات الساعات الكرونوغراف، المحافظ الجلدية، وأزرار الأكمام مع تتبع فوري وسحابي للمخزون والأرباح عبر Firebase.
+          </p>
+          <div class="pt-gutter-xs">
+            <a href="#product-showcase" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:brightness-110 active:scale-95 transition-all">
+              <span>استكشف الموديلات</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Profit & Incoming Goods Summary Bar (حاسبة الأرباح والبضاعة الداخلة) -->
+      <section aria-label="حاسبة الأرباح والبضاعة الداخلة" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface font-bold">حاسبة الأرباح والبضاعة الداخلة</h2>
+          <span class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">sync</span>
+            تحديث مباشر وتلقائي مع كل حركة مخزون أو بيع
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          
+          <!-- KPI 1: إجمالي البضاعة الداخلة -->
+          <article class="h-full bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm luxury-card">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface-variant font-medium">إجمالي البضاعة الداخلة</h3>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">local_shipping</span>
+            </header>
+            <div>
+              <p id="kpi-incoming-value" class="font-headline text-headline-lg text-on-surface tabular-nums font-bold">0 ر.س</p>
+              <p id="kpi-incoming-sub" class="font-label text-label-md text-on-surface-variant mt-gutter-xs">0 قطعة بتكلفة الجملة</p>
+            </div>
+          </article>
+
+          <!-- KPI 2: إجمالي قيمة المخزون الحالي -->
+          <article class="h-full bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm luxury-card">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface-variant font-medium">إجمالي قيمة المخزون الحالي</h3>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">inventory_2</span>
+            </header>
+            <div>
+              <p id="kpi-stock-value" class="font-headline text-headline-lg text-on-surface tabular-nums font-bold">0 ر.س</p>
+              <p id="kpi-stock-sub" class="font-label text-label-md text-on-surface-variant mt-gutter-xs">0 قطعة بسعر البيع</p>
+            </div>
+          </article>
+
+          <!-- KPI 3: صافي الأرباح المتوقعة -->
+          <article class="h-full bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm luxury-card">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface-variant font-medium">صافي الأرباح المتوقعة</h3>
+              <span class="material-symbols-outlined text-title-lg text-profit-text" aria-hidden="true">trending_up</span>
+            </header>
+            <div>
+              <p id="kpi-net-profit" class="font-headline text-headline-lg text-profit-text tabular-nums font-bold">+0 ر.س</p>
+              <p class="font-label text-label-md text-profit-text mt-gutter-xs">بعد خصم تكلفة البضاعة</p>
+            </div>
+          </article>
+
+          <!-- KPI 4: هامش الربح الإجمالي -->
+          <article class="h-full bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm luxury-card">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface-variant font-medium">هامش الربح الإجمالي</h3>
+              <span class="material-symbols-outlined text-title-lg text-profit-text" aria-hidden="true">percent</span>
+            </header>
+            <div>
+              <p id="kpi-margin-pct" class="font-headline text-headline-lg text-profit-text tabular-nums font-bold">0.0%</p>
+              <p class="font-label text-label-md text-on-surface-variant mt-gutter-xs">متوسط ربحية القطعة</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Category Filter Pills & Product Showcase Grid -->
+      <section id="product-showcase" aria-label="عرض الموديلات والمنتجات" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface font-bold">واجهة عرض الموديلات</h2>
+          <div id="category-filters" role="tablist" aria-label="تصفية حسب الفئة" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-category="all" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors shadow-sm">الكل</button>
+            <button type="button" data-category="watches" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">الساعات</button>
+            <button type="button" data-category="rings" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">الخواتم</button>
+            <button type="button" data-category="bracelets" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">الأساور</button>
+            <button type="button" data-category="wallets" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">المحافظ</button>
+            <button type="button" data-category="sunglasses" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">النظارات</button>
+            <button type="button" data-category="belts" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">الأحزمة</button>
+            <button type="button" data-category="cufflinks" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">أزرار الأكمام</button>
+          </div>
+        </div>
+
+        <!-- Responsive Product Cards Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+          <div class="col-span-full py-16 text-center text-on-surface-variant">جاري تحميل تشكيلة المنتجات...</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Incoming Stock Drawer (إضافة بضاعة واردة) -->
+  <dialog id="incoming-stock-drawer" aria-labelledby="drawer-title" class="bg-surface-container border border-outline rounded-lg text-on-surface p-0 w-full max-w-lg shadow-2xl">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-outline">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">add_box</span>
+        <h2 id="drawer-title" class="font-headline text-title-lg text-on-surface font-bold">إضافة بضاعة واردة جديدة للمخزن</h2>
+      </div>
+      <button id="close-incoming-drawer-btn" type="button" aria-label="إغلاق" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    
+    <form id="incoming-stock-form" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="incoming-category" class="font-label text-label-md text-on-surface-variant font-medium">الفئة</label>
+          <select id="incoming-category" class="bg-surface-container-low border border-outline rounded-md px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="الساعات">الساعات</option>
+            <option value="الخواتم">الخواتم</option>
+            <option value="الأساور">الأساور</option>
+            <option value="المحافظ الجلدية">المحافظ الجلدية</option>
+            <option value="النظارات الشمسية">النظارات الشمسية</option>
+            <option value="الأحزمة">الأحزمة</option>
+            <option value="أزرار الأكمام">أزرار الأكمام</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="incoming-code" class="font-label text-label-md text-on-surface-variant font-medium">رمز الموديل (كود الصنف)</label>
+          <input id="incoming-code" type="text" required placeholder="مثال: W-409" class="bg-surface-container-low border border-outline rounded-md px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="incoming-name" class="font-label text-label-md text-on-surface-variant font-medium">اسم المنتج (اختياري)</label>
+        <input id="incoming-name" type="text" placeholder="مثال: ساعة ذهبية كرونوغراف إصدار خاص" class="bg-surface-container-low border border-outline rounded-md px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="incoming-qty" class="font-label text-label-md text-on-surface-variant font-medium">الكمية الواردة</label>
+          <input id="incoming-qty" type="number" min="1" value="10" required class="bg-surface-container-low border border-outline rounded-md px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="incoming-cost" class="font-label text-label-md text-on-surface-variant font-medium">سعر الشراء (الجملة)</label>
+          <input id="incoming-cost" type="number" min="1" value="250" required class="bg-surface-container-low border border-outline rounded-md px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="incoming-price" class="font-label text-label-md text-on-surface-variant font-medium">سعر البيع (القطاعي)</label>
+          <input id="incoming-price" type="number" min="1" value="450" required class="bg-surface-container-low border border-outline rounded-md px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+      </div>
+
+      <div class="pt-gutter-sm flex items-center justify-end gap-gutter-sm border-t border-outline">
+        <button id="cancel-incoming-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-surface-container-high text-on-surface font-label text-label-lg hover:opacity-90 transition-opacity">إلغاء</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:brightness-110 active:scale-95 transition-all shadow-sm">حفظ وتحديث المخزون في Firebase</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Quick Sale Modal (نافذة تسجيل البيع السريع) -->
+  <dialog id="quick-sale-modal" aria-labelledby="sale-modal-title" class="bg-surface-container border border-outline rounded-lg text-on-surface p-0 w-full max-w-md shadow-2xl">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-outline">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">point_of_sale</span>
+        <h2 id="sale-modal-title" class="font-headline text-title-lg text-on-surface font-bold">تسجيل عملية بيع فورية</h2>
+      </div>
+      <button id="close-sale-modal-btn" type="button" aria-label="إغلاق" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="quick-sale-form" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Product Preview -->
+      <div class="flex items-center gap-gutter-md p-gutter-sm bg-surface-container-low border border-outline rounded-md">
+        <img id="modal-sale-image" src="" alt="صورة المنتج" class="w-16 h-16 rounded-sm object-cover border border-outline shrink-0 bg-surface-container" onerror="this.src='https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=300'">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 id="modal-sale-title" class="font-headline text-title-md text-on-surface font-semibold"></h3>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="modal-sale-code" class="font-mono text-mono-md text-primary font-medium"></span>
+            <span id="modal-sale-stock" class="font-label text-label-md text-on-surface-variant"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sale Details -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="modal-sale-qty" class="font-label text-label-md text-on-surface-variant font-medium">الكمية المباعة</label>
+          <input id="modal-sale-qty" type="number" min="1" value="1" required class="bg-surface-container-low border border-outline rounded-md px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="modal-sale-price" class="font-label text-label-md text-on-surface-variant font-medium">سعر البيع الفعلي (ر.س)</label>
+          <input id="modal-sale-price" type="number" min="1" required class="bg-surface-container-low border border-outline rounded-md px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+      </div>
+
+      <!-- Profit Preview Box -->
+      <div class="p-gutter-md rounded-md bg-secondary-container/20 border border-secondary/30 flex items-center justify-between">
+        <span class="font-label text-label-md text-on-surface-variant">صافي الربح لهذه العملية:</span>
+        <span id="modal-sale-profit-preview" class="font-headline text-title-lg text-profit-text font-bold tabular-nums">+0 ر.س</span>
+      </div>
+
+      <div class="pt-gutter-sm flex items-center justify-end gap-gutter-sm border-t border-outline">
+        <button id="cancel-sale-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-surface-container-high text-on-surface font-label text-label-lg hover:opacity-90 transition-opacity">إلغاء</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:brightness-110 active:scale-95 transition-all shadow-sm">تأكيد البيع وخصم المخزون</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Action Toast (إشعار تأكيد الإجراء) -->
+  <div id="action-toast" role="status" class="hidden fixed bottom-6 left-6 z-50 bg-surface-container-high border border-primary rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm shadow-xl">
+    <span class="material-symbols-outlined text-title-md text-secondary toast-icon" aria-hidden="true">check_circle</span>
+    <span id="action-toast-text" class="font-label text-label-md text-on-surface"></span>
+  </div>
+
+  <!-- Application Main Controller Script -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
